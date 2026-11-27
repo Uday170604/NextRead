@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ec846d80-e719-42dd-8492-07e43cff45b7",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/candidate.json",
+  "output": "/home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/nextread-dataflow.html",
+  "specification": {
+    "sha256": "2cf39ac80da427a62280b355767f2968d3a4f3fc84f9bd164ef562c5d01a52d9",
+    "bytes": 5321
+  },
+  "artifact": {
+    "sha256": "0ea41743d3d2d65c774aae3801e72cf86c198adf3c6e599e9e6e8ece8d63660c",
+    "bytes": 852475
+  }
+}

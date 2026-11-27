@@ -22,6 +22,27 @@
 - **Netflix-style rows, My Taste dashboard, compare two books, shareable cards, search with suggestions, admin analytics.**
 - **Accessible**: dark/light theme, reduced-motion support, ARIA combobox search, keyboard navigation.
 
+## 🏛️ System Architecture
+
+NextRead follows a modular architecture separating client-side presentation, RESTful API routing, hybrid recommendation logic, and persistence.
+
+```
+[ User Browser / Mobile Web ]
+            │ (HTTP / UI)
+            ▼
+[ SPA: Vanilla JS / ES Modules ] (app/static)
+            │ (REST API / JSON)
+            ▼
+[ FastAPI App & Routers ] (:8000) ──────► [ Security & Auth: JWT / bcrypt ]
+      │                   │
+      │ (CRUD)            │ (Scoring request)
+      ▼                   ▼
+[ SQLite Database ] ◄─── [ Hybrid Recommender Engine ] ◄─── [ Mood Scoring ]
+ (SQLAlchemy ORM)         (TF-IDF + CF k-NN + Pop)            (app/moods.py)
+```
+
+> 📊 **Interactive Diagram**: [Explore NextRead System Architecture](file:///home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html) with pan/zoom, live motion, and component inspection.
+
 ## 🧠 How the recommender works
 
 ```
@@ -31,6 +52,8 @@ Book metadata ───────────┤   Collaborative score (k-NN) 
                          │   Bayesian popularity             │   (adaptive)        + 1 explore slot
 Genre / mood prefs ──────┘   Genre match                    ─┘
 ```
+
+> 📊 **Interactive Diagram**: [Explore Recommendation Engine Dataflow](file:///home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/nextread-dataflow.html) tracing signals from user interactions to top diversified picks.
 
 - *Interested* = positive signal, *Saved* = mild positive, *Read* = rating-based.
 - *Not for me* = hard exclusion plus a negative signal on similar books (reason-aware: too long → length penalty, not my genre → genre penalty).

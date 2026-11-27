@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/candidate.json",
+    "sha256": "2cf39ac80da427a62280b355767f2968d3a4f3fc84f9bd164ef562c5d01a52d9",
+    "bytes": 5321
+  },
+  "artifact": {
+    "path": "/home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/nextread-dataflow.html",
+    "sha256": "0ea41743d3d2d65c774aae3801e72cf86c198adf3c6e599e9e6e8ece8d63660c",
+    "bytes": 852475
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/nextread-dataflow.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/nextread-dataflow.finalize.json",
+    "summaryReceipt": "/home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/nextread-dataflow.finalize-summary.json",
+    "browserCheckReceipt": "/home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/nextread-dataflow.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3182,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

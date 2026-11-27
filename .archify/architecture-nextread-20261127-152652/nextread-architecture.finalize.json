@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-11-27T09:57:38.514Z",
+  "specification": {
+    "path": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/candidate.json",
+    "sha256": "5b17414556c24c8dae25990222dcc64b9727054d7ab14da21814f06706f270c2",
+    "bytes": 3879
+  },
+  "artifact": {
+    "path": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+    "sha256": "e53cc99468c7279b877a2597ef6aa50a6845b8c3fdb76bace6d151fa7a5edc61",
+    "bytes": 843002
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node",
+        "/home/uday/.gemini/config/plugins/archify/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/candidate.json",
+        "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "5b17414556c24c8dae25990222dcc64b9727054d7ab14da21814f06706f270c2",
+          "bytes": 3879
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 4296,
+      "command": [
+        "/usr/bin/node",
+        "/home/uday/.gemini/config/plugins/archify/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/candidate.json",
+        "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "989ec32b-010b-4981-a687-52b4afdd76fd",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/candidate.json",
+        "output": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+        "specification": {
+          "sha256": "5b17414556c24c8dae25990222dcc64b9727054d7ab14da21814f06706f270c2",
+          "bytes": 3879
+        },
+        "artifact": {
+          "sha256": "e53cc99468c7279b877a2597ef6aa50a6845b8c3fdb76bace6d151fa7a5edc61",
+          "bytes": 843002
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1125,
+      "command": [
+        "/usr/bin/node",
+        "/home/uday/.gemini/config/plugins/archify/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+        "artifact": {
+          "sha256": "e53cc99468c7279b877a2597ef6aa50a6845b8c3fdb76bace6d151fa7a5edc61",
+          "bytes": 843002
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 49.4,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 8,
+            "maxBends": 3,
+            "routesOverSuggestedBends": 1,
+            "maxStretch": 1.282,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 24,
+            "minInteriorSegmentPx": 54,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "spa-to-api",
+                  "from": "frontend",
+                  "to": "fastapi",
+                  "label": "REST API (JSON)",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "bends": 3,
+                "stretch": 1.282
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 50,
+            "emptyTopRatio": 0.098,
+            "occupiedTop": 50,
+            "viewBoxTop": 0,
+            "canvasHeight": 508,
+            "typicalNodeHeight": 60,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "actualReaderWidth": 960,
+            "desiredReaderWidth": 960,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "user-to-spa",
+              "from": "browser",
+              "to": "frontend"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 8,
+            "semanticTextCount": 22
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "989ec32b-010b-4981-a687-52b4afdd76fd"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 105,
+      "command": [
+        "/usr/bin/node",
+        "/home/uday/.gemini/config/plugins/archify/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "989ec32b-010b-4981-a687-52b4afdd76fd",
+        "artifact": {
+          "path": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+          "sha256": "e53cc99468c7279b877a2597ef6aa50a6845b8c3fdb76bace6d151fa7a5edc61",
+          "bytes": 843002
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "nextread-architecture.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.finalize.json",
+    "summaryReceipt": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-11-27T09:57:44.679Z",
+  "durationMs": 6165,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-valid"
+  }
+}

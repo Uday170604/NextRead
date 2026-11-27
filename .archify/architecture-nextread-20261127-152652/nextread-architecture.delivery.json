@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "989ec32b-010b-4981-a687-52b4afdd76fd",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/candidate.json",
+  "output": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+  "specification": {
+    "sha256": "5b17414556c24c8dae25990222dcc64b9727054d7ab14da21814f06706f270c2",
+    "bytes": 3879
+  },
+  "artifact": {
+    "sha256": "e53cc99468c7279b877a2597ef6aa50a6845b8c3fdb76bace6d151fa7a5edc61",
+    "bytes": 843002
+  }
+}

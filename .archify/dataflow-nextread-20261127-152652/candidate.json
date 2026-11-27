@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "NextRead Recommendation Dataflow",
+    "output": ".archify/dataflow-nextread-20261127-152652/nextread-dataflow.html",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    { "label": "User Signals" },
+    { "label": "Feature Scoring" },
+    { "label": "Adaptive Blend" },
+    { "label": "Post-Process" },
+    { "label": "Top Picks" }
+  ],
+  "nodes": [
+    { "id": "user_ratings", "type": "frontend", "label": "User Ratings", "sublabel": "1-5 stars & reviews", "stage": 0, "row": 0, "tag": "reviews" },
+    { "id": "swipe_feedback", "type": "frontend", "label": "Swipe Signals", "sublabel": "interested / not for me", "stage": 0, "row": 1, "tag": "POST /feedback" },
+    { "id": "book_metadata", "type": "database", "label": "Book Metadata", "sublabel": "genres, authors, descriptions", "stage": 0, "row": 2, "tag": "books table" },
+    { "id": "user_prefs", "type": "database", "label": "Taste & Mood", "sublabel": "fav genres & mood choice", "stage": 0, "row": 3, "tag": "user taste" },
+
+    { "id": "content_tfidf", "type": "backend", "label": "Content TF-IDF", "sublabel": "cosine vector similarity", "stage": 1, "row": 0, "tag": "app/recommender.py" },
+    { "id": "cf_knn", "type": "backend", "label": "Collaborative k-NN", "sublabel": "mean-centred reader peer similarity", "stage": 1, "row": 1, "tag": "app/recommender.py" },
+    { "id": "pop_bayesian", "type": "backend", "label": "Bayesian Popularity", "sublabel": "cold-start baseline dampening", "stage": 1, "row": 2, "tag": "app/recommender.py" },
+    { "id": "genre_mood", "type": "backend", "label": "Genre & Mood Fit", "sublabel": "vibe matching & penalties", "stage": 1, "row": 3, "tag": "app/moods.py" },
+
+    { "id": "weighted_blend", "type": "backend", "label": "Adaptive Blending", "sublabel": "dynamic weight assignment", "stage": 2, "row": 1, "tag": "score 0..1" },
+
+    { "id": "mmr_rerank", "type": "backend", "label": "MMR Re-Ranking", "sublabel": "maximal marginal relevance", "stage": 3, "row": 1, "tag": "diversity" },
+    { "id": "exploration_slot", "type": "backend", "label": "Exploration Slot", "sublabel": "untried genre injection", "stage": 3, "row": 2, "tag": "serendipity" },
+
+    { "id": "top_recs", "type": "frontend", "label": "Top Recommendations", "sublabel": "scored & explainable picks", "stage": 4, "row": 1, "tag": "GET /recommendations" }
+  ],
+  "flows": [
+    { "id": "f_ratings_tfidf", "from": "user_ratings", "to": "content_tfidf", "label": "positive profiles", "variant": "emphasis" },
+    { "id": "f_ratings_cf", "from": "user_ratings", "to": "cf_knn", "label": "rating matrix", "variant": "emphasis" },
+    { "id": "f_swipe_tfidf", "from": "swipe_feedback", "to": "content_tfidf", "label": "swipe interests", "variant": "emphasis" },
+    { "id": "f_swipe_penalties", "from": "swipe_feedback", "to": "genre_mood", "label": "dislike penalties", "variant": "default" },
+    { "id": "f_meta_tfidf", "from": "book_metadata", "to": "content_tfidf", "label": "TF-IDF corpus", "variant": "default" },
+    { "id": "f_meta_pop", "from": "book_metadata", "to": "pop_bayesian", "label": "ratings & counts", "variant": "default" },
+    { "id": "f_meta_genre", "from": "book_metadata", "to": "genre_mood", "label": "tags & pages", "variant": "default" },
+    { "id": "f_prefs_genre", "from": "user_prefs", "to": "genre_mood", "label": "fav genres & mood", "variant": "emphasis" },
+
+    { "id": "f_tfidf_blend", "from": "content_tfidf", "to": "weighted_blend", "label": "content score", "variant": "emphasis" },
+    { "id": "f_cf_blend", "from": "cf_knn", "to": "weighted_blend", "label": "cf score", "variant": "emphasis" },
+    { "id": "f_pop_blend", "from": "pop_bayesian", "to": "weighted_blend", "label": "pop score", "variant": "default" },
+    { "id": "f_genre_blend", "from": "genre_mood", "to": "weighted_blend", "label": "genre/mood score", "variant": "emphasis" },
+
+    { "id": "f_blend_mmr", "from": "weighted_blend", "to": "mmr_rerank", "label": "candidate list", "variant": "emphasis" },
+    { "id": "f_blend_explore", "from": "weighted_blend", "to": "exploration_slot", "label": "untried candidates", "variant": "default" },
+
+    { "id": "f_mmr_top", "from": "mmr_rerank", "to": "top_recs", "label": "diversified list", "variant": "emphasis" },
+    { "id": "f_explore_top", "from": "exploration_slot", "to": "top_recs", "label": "1 surprise pick", "variant": "default" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Four Scoring Signals",
+      "items": [
+        "Content: TF-IDF cosine similarity between book metadata and user interest vector",
+        "Collaborative Filtering: user-based k-NN on mean-centred ratings from peer readers",
+        "Bayesian Popularity: dampens noise and powers reliable cold-start recommendations",
+        "Favourite Genres & Moods: transparent score multiplier matching selected vibes"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Adaptive Blending & MMR",
+      "items": [
+        "Weights adapt dynamically based on calibration signals (8 swipes ~ 64% calibrated)",
+        "Maximal Marginal Relevance (MMR) balances top match score with genre diversity",
+        "Reserves one slot for an untried genre to encourage serendipitous exploration"
+      ]
+    }
+  ]
+}

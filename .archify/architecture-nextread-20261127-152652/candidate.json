@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "NextRead System Architecture",
+    "output": ".archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "User Browser",
+      "sublabel": "Desktop / Mobile Web",
+      "pos": [40, 220],
+      "size": [130, 60]
+    },
+    {
+      "id": "frontend",
+      "type": "frontend",
+      "label": "Single Page App",
+      "sublabel": "Vanilla JS / ES Modules",
+      "pos": [230, 220],
+      "size": [140, 60],
+      "tag": "app/static"
+    },
+    {
+      "id": "fastapi",
+      "type": "backend",
+      "label": "FastAPI App",
+      "sublabel": "ASGI App & Routers",
+      "pos": [440, 220],
+      "size": [140, 60],
+      "tag": ":8000"
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Security & Auth",
+      "sublabel": "JWT & Password Hash",
+      "pos": [440, 80],
+      "size": [140, 60],
+      "tag": "app/security.py"
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Recommendation Engine",
+      "sublabel": "TF-IDF + CF + Bayesian",
+      "pos": [660, 220],
+      "size": [160, 60],
+      "tag": "app/recommender.py"
+    },
+    {
+      "id": "moods",
+      "type": "backend",
+      "label": "Mood Scoring",
+      "sublabel": "Vibe & Tone Fitting",
+      "pos": [660, 80],
+      "size": [160, 60],
+      "tag": "app/moods.py"
+    },
+    {
+      "id": "database",
+      "type": "database",
+      "label": "SQLite Database",
+      "sublabel": "SQLAlchemy ORM Engine",
+      "pos": [660, 360],
+      "size": [160, 60],
+      "tag": "app/models.py"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "NextRead Application Container",
+      "wraps": ["frontend", "fastapi", "auth", "engine", "moods", "database"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-spa",
+      "from": "browser",
+      "to": "frontend",
+      "label": "HTTP / UI",
+      "variant": "emphasis"
+    },
+    {
+      "id": "spa-to-api",
+      "from": "frontend",
+      "to": "fastapi",
+      "label": "REST API (JSON)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-auth",
+      "from": "fastapi",
+      "to": "auth",
+      "label": "verify tokens",
+      "variant": "security"
+    },
+    {
+      "id": "api-to-engine",
+      "from": "fastapi",
+      "to": "engine",
+      "label": "generate recs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "engine-moods",
+      "from": "engine",
+      "to": "moods",
+      "label": "mood score",
+      "variant": "default"
+    },
+    {
+      "id": "api-to-db",
+      "from": "fastapi",
+      "to": "database",
+      "label": "CRUD queries",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "engine-to-db",
+      "from": "engine",
+      "to": "database",
+      "label": "catalog & feedback",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Presentation Layer",
+      "items": [
+        "Vanilla JS single-page app (ES modules, no build step)",
+        "Swipe deck (Book Match) with live gestures and taste meter updates"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Core Services",
+      "items": [
+        "FastAPI modular route handlers (auth, books, feedback, recs, admin)",
+        "In-memory Engine snapshot for fast hybrid recommendation scoring",
+        "Explainable score breakdowns and MMR diversity re-ranking"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Data & Security",
+      "items": [
+        "JWT bearer tokens and passlib bcrypt password hashing",
+        "SQLAlchemy ORM with idempotent schema migrations on startup"
+      ]
+    }
+  ]
+}

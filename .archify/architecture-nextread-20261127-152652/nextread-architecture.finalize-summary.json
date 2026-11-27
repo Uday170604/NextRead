@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/candidate.json",
+    "sha256": "5b17414556c24c8dae25990222dcc64b9727054d7ab14da21814f06706f270c2",
+    "bytes": 3879
+  },
+  "artifact": {
+    "path": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html",
+    "sha256": "e53cc99468c7279b877a2597ef6aa50a6845b8c3fdb76bace6d151fa7a5edc61",
+    "bytes": 843002
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.finalize.json",
+    "summaryReceipt": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6165,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}
