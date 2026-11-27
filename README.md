@@ -22,38 +22,72 @@
 - **Netflix-style rows, My Taste dashboard, compare two books, shareable cards, search with suggestions, admin analytics.**
 - **Accessible**: dark/light theme, reduced-motion support, ARIA combobox search, keyboard navigation.
 
+---
+
+## 📐 Interactive Standalone Visualizations
+
+Explore the interactive animated diagrams directly in your browser with dark/light theme toggle, pan/zoom, and live motion:
+
+- 🌐 **[Live System Architecture Interactive Diagram](https://htmlpreview.github.io/?https://github.com/Uday170604/NextRead/blob/main/visualizations/architecture.html)**
+- 🌐 **[Live Recommendation Engine Dataflow](https://htmlpreview.github.io/?https://github.com/Uday170604/NextRead/blob/main/visualizations/recommendation_dataflow.html)**
+
+*(You can also open the HTML files locally in any browser directly from the `visualizations/` directory).*
+
+---
+
 ## 🏛️ System Architecture
 
 NextRead follows a modular architecture separating client-side presentation, RESTful API routing, hybrid recommendation logic, and persistence.
 
-```
-[ User Browser / Mobile Web ]
-            │ (HTTP / UI)
-            ▼
-[ SPA: Vanilla JS / ES Modules ] (app/static)
-            │ (REST API / JSON)
-            ▼
-[ FastAPI App & Routers ] (:8000) ──────► [ Security & Auth: JWT / bcrypt ]
-      │                   │
-      │ (CRUD)            │ (Scoring request)
-      ▼                   ▼
-[ SQLite Database ] ◄─── [ Hybrid Recommender Engine ] ◄─── [ Mood Scoring ]
- (SQLAlchemy ORM)         (TF-IDF + CF k-NN + Pop)            (app/moods.py)
+```mermaid
+flowchart TD
+    User["User Browser / Mobile Web"] -->|HTTP / UI| SPA["SPA: Vanilla JS / ES Modules (app/static)"]
+    SPA -->|REST API / JSON| API["FastAPI App & Routers (:8000)"]
+    API -->|Verify tokens & hashes| Auth["Security & Auth: JWT / bcrypt"]
+    API -->|CRUD operations| DB[("SQLite Database (SQLAlchemy)")]
+    API -->|Scoring request| Engine["Hybrid Recommender Engine (TF-IDF + CF + Pop)"]
+    Engine -->|Mood score fit| Moods["Mood Scoring (app/moods.py)"]
+    Engine -->|Fetch catalog & feedback| DB
 ```
 
-> 📊 **Interactive Diagram**: [Explore NextRead System Architecture](file:///home/uday/Downloads/NextRead-main/.archify/architecture-nextread-20261127-152652/nextread-architecture.html) with pan/zoom, live motion, and component inspection.
+---
 
 ## 🧠 How the recommender works
 
-```
-User feedback + ratings ─┐
-                         ├─► Content score (TF-IDF)         ─┐
-Book metadata ───────────┤   Collaborative score (k-NN)      ├─► Weighted blend ─► MMR re-rank ─► Top picks
-                         │   Bayesian popularity             │   (adaptive)        + 1 explore slot
-Genre / mood prefs ──────┘   Genre match                    ─┘
-```
+```mermaid
+flowchart LR
+    subgraph Inputs ["User Signals & Catalog"]
+        UF["User Feedback & Ratings"]
+        BM["Book Metadata"]
+        GP["Genre & Mood Prefs"]
+    end
 
-> 📊 **Interactive Diagram**: [Explore Recommendation Engine Dataflow](file:///home/uday/Downloads/NextRead-main/.archify/dataflow-nextread-20261127-152652/nextread-dataflow.html) tracing signals from user interactions to top diversified picks.
+    subgraph Scoring ["Hybrid Feature Scoring"]
+        CS["Content Score (TF-IDF)"]
+        CF["Collaborative (k-NN)"]
+        POP["Bayesian Popularity"]
+        GM["Genre & Mood Match"]
+    end
+
+    subgraph Blend ["Adaptive Blend & Diversity"]
+        WB["Weighted Blend (Adaptive)"]
+        MMR["MMR Re-rank + 1 Explore Slot"]
+        TOP["Top Recommendations"]
+    end
+
+    UF --> CS
+    UF --> CF
+    BM --> CS
+    BM --> POP
+    GP --> GM
+
+    CS --> WB
+    CF --> WB
+    POP --> WB
+    GM --> WB
+
+    WB --> MMR --> TOP
+```
 
 - *Interested* = positive signal, *Saved* = mild positive, *Read* = rating-based.
 - *Not for me* = hard exclusion plus a negative signal on similar books (reason-aware: too long → length penalty, not my genre → genre penalty).
